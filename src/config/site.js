@@ -14,7 +14,7 @@ export const SITE = {
   name: 'Pet Expert – Dhaka',
   logo: '/petexpertlogo.webp', // file in /public
   email: 'info@petexpert.com', // TODO: replace with the clinic's real email
-  hours: ['Mon – Fri: 9:00 AM – 6:00 PM', 'Sat: 9:00 AM – 6:00 PM'], // TODO: confirm opening hours
+  hours: ['Every day: 10:00 AM – 10:00 PM', 'Closed only during Eid vacation'], // open 7 days a week (see also src/config/hours.js)
   phones: [
     { label: '01751-427940', href: 'tel:+8801751427940' },
     { label: '01747-150063', href: 'tel:+8801747150063' },
@@ -35,8 +35,8 @@ export const SOCIALS = [
 // TODO: the second branch phone was not provided, so it shares the first branch numbers for now
 export const BRANCHES = [
   {
-    id: 'lalmatia',
-    name: 'Lalmatia Branch',
+    id: 'Mohammadia Housing Society',
+    name: 'Mohammadia Housing Society Branch',
     address: 'House 128, Road 4, Mohammadia Housing Society (near Shia Mosque), Mohammadpur, Dhaka-1207',
     phones: SITE.phones,
   },

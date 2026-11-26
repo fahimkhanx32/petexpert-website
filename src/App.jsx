@@ -6,8 +6,18 @@ import Layout from './components/Layout/Layout.jsx'
 import Banner from './components/Banner/Banner.jsx'
 import Features from './components/Features/Features.jsx'
 import ServiceCards from './components/ServiceCards/ServiceCards.jsx'
+import PetShop from './components/PetShop/PetShop.jsx'
+import ShoppingBenefits from './components/ShoppingBenefits/ShoppingBenefits.jsx'
+import SpecialDiscount from './components/SpecialDiscount/SpecialDiscount.jsx'
+import BeingHuman from './components/BeingHuman/BeingHuman.jsx'
+import Adoption from './components/Adoption/Adoption.jsx'
+import HappyTails from './components/HappyTails/HappyTails.jsx'
 import AboutSection from './components/AboutSection/AboutSection.jsx'
+import ProfessionalStaff from './components/ProfessionalStaff/ProfessionalStaff.jsx'
+import ImpactSupport from './components/ImpactSupport/ImpactSupport.jsx'
 import Testimonials from './components/Testimonials/Testimonials.jsx'
+import BranchesMap from './components/BranchesMap/BranchesMap.jsx'
+import WorkingHours from './components/WorkingHours/WorkingHours.jsx'
 import CtaBanner from './components/CtaBanner/CtaBanner.jsx'
 
 import About from './components/About/About.jsx'
@@ -26,8 +36,18 @@ function Home() {
       <Banner />
       <Features />
       <ServiceCards />
+      <PetShop />
+      <ShoppingBenefits />
+      <SpecialDiscount />
+      <BeingHuman />
+      <Adoption />
+      <HappyTails />
       <AboutSection />
+      <ProfessionalStaff />
+      <ImpactSupport />
       <Testimonials />
+      <BranchesMap />
+      <WorkingHours />
       <CtaBanner />
     </>
   )

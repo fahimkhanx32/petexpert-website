@@ -1,6 +1,8 @@
 import { LuCheck } from 'react-icons/lu'
 import PageHero from '../PageHero/PageHero'
 import Container from '../Container/Container'
+import RevealGroup from '../Reveal/Reveal'
+import { stagger } from '../../hooks/useInView'
 import { PET_HEALTH } from '../../config/site'
 
 const CONFIG = {
@@ -15,11 +17,11 @@ export default function PetHealth() {
       <PageHero title={CONFIG.heroTitle} subtitle={CONFIG.heroSubtitle} />
 
       <Container className="py-14 sm:py-20">
-        <div className="grid gap-6 md:grid-cols-2">
-          {PET_HEALTH.map(({ id, title, short, tips, icon: Icon }) => (
-            <section key={id} id={id} className="scroll-mt-28 rounded-2xl border border-line bg-surface shadow-card dark:shadow-none p-6 sm:p-8 dark:border-white/10 dark:bg-night-card">
+        <RevealGroup className="grid gap-6 md:grid-cols-2">
+          {PET_HEALTH.map(({ id, title, short, tips, icon: Icon }, i) => (
+            <section key={id} id={id} style={stagger(i, 100)} className="reveal-item group scroll-mt-28 rounded-2xl border border-line bg-surface shadow-card dark:shadow-none p-6 sm:p-8 dark:border-white/10 dark:bg-night-card">
               <span className="flex size-12 items-center justify-center rounded-full bg-sage text-ink dark:bg-white/10 dark:text-zinc-300">
-                <Icon size={24} aria-hidden="true" />
+                <Icon size={24} className="motion-safe:group-hover:animate-wiggle" aria-hidden="true" />
               </span>
               <h2 className="mt-4 font-display text-2xl font-semibold text-ink dark:text-white">{title}</h2>
               <p className="mt-1 text-muted dark:text-slate-300">{short}</p>
@@ -33,7 +35,7 @@ export default function PetHealth() {
               </ul>
             </section>
           ))}
-        </div>
+        </RevealGroup>
         <p className="mt-8 text-center text-sm text-muted dark:text-slate-400">{CONFIG.disclaimer}</p>
       </Container>
     </>

@@ -1,5 +1,7 @@
 import { LuCpu, LuHeart, LuShieldCheck, LuStethoscope, LuUsers } from 'react-icons/lu'
 import Container from '../Container/Container'
+import RevealGroup from '../Reveal/Reveal'
+import { stagger } from '../../hooks/useInView'
 
 // The strip of highlights under the banner. Add, remove or reword items here.
 const CONFIG = {
@@ -16,15 +18,15 @@ export default function Features() {
   return (
     <section className="relative z-10 -mt-6 pb-4 sm:-mt-10">
       <Container>
-        <ul className="grid gap-px overflow-hidden rounded-2xl border border-line bg-slate-200 shadow-lg sm:grid-cols-2 lg:grid-cols-5 dark:border-white/10 dark:bg-white/10">
-          {CONFIG.items.map(({ icon: Icon, title, text }) => (
-            <li key={title} className="flex flex-col items-center bg-surface p-5 text-center dark:bg-night-card">
-              <Icon size={32} className="text-gold-ink dark:text-zinc-300" aria-hidden="true" />
+        <RevealGroup as="ul" className="grid gap-px overflow-hidden rounded-2xl border border-line bg-slate-200 shadow-lg sm:grid-cols-2 lg:grid-cols-5 dark:border-white/10 dark:bg-white/10">
+          {CONFIG.items.map(({ icon: Icon, title, text }, i) => (
+            <li key={title} data-reveal="pop" style={stagger(i, 90)} className="reveal-item group flex flex-col items-center bg-surface p-5 text-center dark:bg-night-card">
+              <Icon size={32} className="text-gold-ink motion-safe:group-hover:animate-hop dark:text-zinc-300" aria-hidden="true" />
               <h3 className="mt-3 font-display text-base font-semibold text-ink dark:text-white">{title}</h3>
               <p className="mt-1.5 text-sm text-muted dark:text-slate-400">{text}</p>
             </li>
           ))}
-        </ul>
+        </RevealGroup>
       </Container>
     </section>
   )

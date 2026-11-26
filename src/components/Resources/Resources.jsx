@@ -1,6 +1,8 @@
 import { LuArrowRight, LuCalendarCheck, LuCircleHelp, LuClipboardList, LuNewspaper, LuChevronDown } from 'react-icons/lu'
 import PageHero from '../PageHero/PageHero'
 import Container from '../Container/Container'
+import RevealGroup from '../Reveal/Reveal'
+import { stagger } from '../../hooks/useInView'
 import { hideBroken } from '../../config/site'
 
 // TODO: replace the example posts, guides and answers with the clinic's own content.
@@ -47,36 +49,40 @@ export default function Resources() {
       <Container className="flex flex-col gap-16 py-14 sm:gap-20 sm:py-20">
         {/* Blog */}
         <section id="blog" className="scroll-mt-28">
-          <h2 className={sectionTitle}>
-            <LuNewspaper className={iconClass} aria-hidden="true" />
-            Blog
-          </h2>
-          <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {CONFIG.posts.map(({ title, date, image }) => (
-              <li key={title} className="overflow-hidden rounded-2xl border border-line bg-surface shadow-card dark:shadow-none dark:border-white/10 dark:bg-night-card">
+          <RevealGroup>
+            <h2 className={`reveal-item ${sectionTitle}`}>
+              <LuNewspaper className={`intro-hop ${iconClass}`} aria-hidden="true" />
+              Blog
+            </h2>
+          </RevealGroup>
+          <RevealGroup as="ul" className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {CONFIG.posts.map(({ title, date, image }, i) => (
+              <li key={title} style={stagger(i)} className="reveal-item group overflow-hidden rounded-2xl border border-line bg-surface shadow-card dark:shadow-none dark:border-white/10 dark:bg-night-card">
                 <div className="aspect-video bg-sage dark:bg-white/5">
-                  <img src={image} alt="" onError={hideBroken} className="size-full object-cover" loading="lazy" />
+                  <img src={image} alt="" onError={hideBroken} className="size-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105" loading="lazy" />
                 </div>
                 <div className="p-5">
                   <p className="text-xs text-muted dark:text-slate-400">{date}</p>
                   <h3 className="mt-1 font-display text-lg font-semibold text-ink dark:text-white">{title}</h3>
                   <p className="mt-3 flex items-center gap-1 text-sm font-semibold text-gold-ink dark:text-zinc-300">
-                    Read more <LuArrowRight size={15} aria-hidden="true" />
+                    Read more <LuArrowRight size={15} className="transition-transform motion-safe:group-hover:translate-x-1" aria-hidden="true" />
                   </p>
                 </div>
               </li>
             ))}
-          </ul>
+          </RevealGroup>
         </section>
 
         {/* Vaccination schedule */}
         <section id="vaccination-schedule" className="scroll-mt-28">
-          <h2 className={sectionTitle}>
-            <LuCalendarCheck className={iconClass} aria-hidden="true" />
-            Vaccination schedule
-          </h2>
+          <RevealGroup>
+            <h2 className={`reveal-item ${sectionTitle}`}>
+              <LuCalendarCheck className={`intro-hop ${iconClass}`} aria-hidden="true" />
+              Vaccination schedule
+            </h2>
+          </RevealGroup>
           <p className="mt-2 text-muted dark:text-slate-300">{CONFIG.schedule.note}</p>
-          <div className="mt-6 overflow-x-auto rounded-2xl border border-line dark:border-white/10">
+          <RevealGroup className="mt-6"><div className="reveal-item overflow-x-auto rounded-2xl border border-line dark:border-white/10">
             <table className="w-full min-w-[34rem] text-left text-sm">
               <thead className="bg-surface-2 text-ink dark:bg-white/10 dark:text-white">
                 <tr>
@@ -95,34 +101,38 @@ export default function Resources() {
                 ))}
               </tbody>
             </table>
-          </div>
+          </div></RevealGroup>
         </section>
 
         {/* Pet care guides */}
         <section id="pet-care-guides" className="scroll-mt-28">
-          <h2 className={sectionTitle}>
-            <LuClipboardList className={iconClass} aria-hidden="true" />
-            Pet care guides
-          </h2>
-          <ul className="mt-6 grid gap-5 md:grid-cols-3">
-            {CONFIG.guides.map(({ title, text }) => (
-              <li key={title} className="rounded-2xl border border-line p-6 dark:border-white/10 dark:bg-night-card">
+          <RevealGroup>
+            <h2 className={`reveal-item ${sectionTitle}`}>
+              <LuClipboardList className={`intro-hop ${iconClass}`} aria-hidden="true" />
+              Pet care guides
+            </h2>
+          </RevealGroup>
+          <RevealGroup as="ul" className="mt-6 grid gap-5 md:grid-cols-3">
+            {CONFIG.guides.map(({ title, text }, i) => (
+              <li key={title} data-reveal="pop" style={stagger(i, 100)} className="reveal-item rounded-2xl border border-line p-6 transition-shadow hover:shadow-lg dark:border-white/10 dark:bg-night-card">
                 <h3 className="font-display text-lg font-semibold text-ink dark:text-white">{title}</h3>
                 <p className="mt-2 text-sm text-muted dark:text-slate-300">{text}</p>
               </li>
             ))}
-          </ul>
+          </RevealGroup>
         </section>
 
         {/* FAQs */}
         <section id="faqs" className="scroll-mt-28">
-          <h2 className={sectionTitle}>
-            <LuCircleHelp className={iconClass} aria-hidden="true" />
-            FAQs
-          </h2>
-          <div className="mt-6 divide-y divide-line rounded-2xl border border-line dark:divide-white/10 dark:border-white/10">
-            {CONFIG.faqs.map(({ q, a }) => (
-              <details key={q} className="group p-5">
+          <RevealGroup>
+            <h2 className={`reveal-item ${sectionTitle}`}>
+              <LuCircleHelp className={`intro-hop ${iconClass}`} aria-hidden="true" />
+              FAQs
+            </h2>
+          </RevealGroup>
+          <RevealGroup className="mt-6 divide-y divide-line rounded-2xl border border-line dark:divide-white/10 dark:border-white/10">
+            {CONFIG.faqs.map(({ q, a }, i) => (
+              <details key={q} style={stagger(i, 90)} className="reveal-item group p-5">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-ink dark:text-white [&::-webkit-details-marker]:hidden">
                   {q}
                   <LuChevronDown size={20} className="shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
@@ -130,7 +140,7 @@ export default function Resources() {
                 <p className="mt-3 text-muted dark:text-slate-300">{a}</p>
               </details>
             ))}
-          </div>
+          </RevealGroup>
         </section>
       </Container>
     </>

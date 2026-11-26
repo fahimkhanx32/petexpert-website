@@ -8,6 +8,8 @@ import {
 
 import Container from '../Container/Container'
 import { hideBroken } from '../../config/site'
+import RevealGroup from '../Reveal/Reveal'
+import { stagger } from '../../hooks/useInView'
 
 // TODO: Replace example reviews with real client reviews.
 const CONFIG = {
@@ -55,47 +57,32 @@ export default function Testimonials() {
 
   // Arrow styles
   const arrow =
-    'flex size-10 shrink-0 items-center justify-center rounded-full border border-line bg-white text-ink shadow-md transition-all duration-300 hover:scale-110 hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:border-white/20 dark:bg-zinc-200 dark:text-night dark:hover:bg-white'
+    'flex size-10 shrink-0 items-center justify-center rounded-full border border-line bg-white text-ink shadow-md transition-all duration-300 hover:scale-110 hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:border-white dark:bg-zinc-200 dark:text-black dark:hover:bg-blue'
 
   return (
     <section className="py-14 sm:py-20">
       <Container>
 
         {/* Section Heading */}
-        <div className="text-center">
-          <p className="flex items-center justify-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-gold-ink dark:text-zinc-400">
-            <span className="h-px w-8 bg-gold dark:bg-zinc-500" />
+        <RevealGroup className="text-center">
+          <p style={stagger(0)} className="reveal-item flex items-center justify-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-gold-ink dark:text-zinc-400">
+            <span className="eyebrow-line h-px w-8 bg-gold dark:bg-zinc-500" />
             {CONFIG.eyebrow}
-            <span className="h-px w-8 bg-gold dark:bg-zinc-500" />
+            <span className="eyebrow-line h-px w-8 bg-gold dark:bg-zinc-500" />
           </p>
 
-          <h2 className="mt-2 font-display text-3xl font-semibold text-ink sm:text-4xl dark:text-white">
+          <h2 style={stagger(1)} className="reveal-item mt-2 font-display text-3xl font-semibold text-ink sm:text-4xl dark:text-white">
             {CONFIG.title}
           </h2>
-        </div>
+        </RevealGroup>
 
         {/* Carousel Wrapper */}
-        <div className="relative mt-8">
+        <RevealGroup className="relative mt-8">
 
-          {/* Left Arrow */}
-          <button
-            type="button"
-            onClick={() => slide(-1)}
-            aria-label="Previous reviews"
-            className={`${arrow} absolute left-0 top-1/2 z-10 -translate-y-1/2`}
-          >
-            <LuChevronLeft size={22} aria-hidden="true" />
-          </button>
-
-          {/* Right Arrow */}
-          <button
-            type="button"
-            onClick={() => slide(1)}
-            aria-label="Next reviews"
-            className={`${arrow} absolute right-0 top-1/2 z-10 -translate-y-1/2`}
-          >
-            <LuChevronRight size={22} aria-hidden="true" />
-          </button>
+          {/* Left Arrow */} 
+          <button type="button" onClick={() => slide(-1)} aria-label="Previous reviews" className={`${arrow} absolute left-0 top-1/2 z-10 -translate-y-1/2`} > <LuChevronLeft size={22} aria-hidden="true" /> </button> 
+          {/* Right Arrow */} 
+          <button type="button" onClick={() => slide(1)} aria-label="Next reviews" className={`${arrow} absolute right-0 top-1/2 z-10 -translate-y-1/2`} > <LuChevronRight size={22} aria-hidden="true" /> </button>
 
           {/* Testimonials Track */}
           <ul
@@ -105,7 +92,9 @@ export default function Testimonials() {
             {CONFIG.reviews.map(({ name, photo, text }, i) => (
               <li
                 key={i}
-                className="w-[88%] shrink-0 snap-start rounded-2xl border border-line bg-surface p-5 shadow-card dark:border-white/10 dark:bg-night-card dark:shadow-none sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.75rem)]"
+                data-reveal="pop"
+                style={stagger(i, 110)}
+                className="reveal-item w-[88%] shrink-0 snap-start rounded-2xl border border-line bg-surface p-5 shadow-card transition-shadow hover:shadow-lg dark:border-white/10 dark:bg-night-card dark:shadow-none sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.75rem)]"
               >
 
                 {/* Client Information */}
@@ -135,7 +124,9 @@ export default function Testimonials() {
                         <LuStar
                           key={s}
                           size={14}
-                          className="fill-current"
+                          data-reveal="pop"
+                          style={{ '--d': `${450 + i * 110 + s * 90}ms` }}
+                          className="reveal-item fill-current"
                           aria-hidden="true"
                         />
                       ))}
@@ -153,7 +144,7 @@ export default function Testimonials() {
             ))}
           </ul>
 
-        </div>
+        </RevealGroup>
 
       </Container>
     </section>

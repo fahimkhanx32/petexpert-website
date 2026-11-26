@@ -1,6 +1,8 @@
 import { LuHeart, LuMapPin, LuPhone, LuShieldCheck, LuStethoscope, LuUsers } from 'react-icons/lu'
 import PageHero from '../PageHero/PageHero'
 import Container from '../Container/Container'
+import RevealGroup from '../Reveal/Reveal'
+import { stagger } from '../../hooks/useInView'
 import { BRANCHES, hideBroken, mapLink } from '../../config/site'
 
 // TODO: replace the story, values and team below with the clinic's real details.
@@ -33,42 +35,46 @@ export default function About() {
     <>
       <PageHero title={CONFIG.heroTitle} subtitle={CONFIG.heroSubtitle} />
 
-      <section id="our-story" className="scroll-mt-28 py-14 sm:py-20">
+      <section id="our-story" className="scroll-mt-28 overflow-x-clip py-14 sm:py-20">
         <Container className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
-          <div className="aspect-4/3 overflow-hidden rounded-3xl bg-sage dark:bg-white/5">
-            <img src={CONFIG.story.image} alt="Pet Expert clinic" onError={hideBroken} className="size-full object-cover" loading="lazy" />
-          </div>
-          <div>
-            <h2 className="font-display text-3xl font-semibold text-ink sm:text-4xl dark:text-white">{CONFIG.story.title}</h2>
-            {CONFIG.story.paragraphs.map((p) => (
-              <p key={p} className="mt-4 text-muted dark:text-slate-300">
+          <RevealGroup>
+            <div data-reveal="left" className="reveal-item group aspect-4/3 overflow-hidden rounded-3xl bg-sage dark:bg-white/5">
+              <img src={CONFIG.story.image} alt="Pet Expert clinic" onError={hideBroken} className="size-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-105" loading="lazy" />
+            </div>
+          </RevealGroup>
+          <RevealGroup>
+            <h2 style={stagger(0)} className="reveal-item font-display text-3xl font-semibold text-ink sm:text-4xl dark:text-white">{CONFIG.story.title}</h2>
+            {CONFIG.story.paragraphs.map((p, i) => (
+              <p key={p} style={stagger(1 + i)} className="reveal-item mt-4 text-muted dark:text-slate-300">
                 {p}
               </p>
             ))}
             <ul className="mt-7 grid gap-4 sm:grid-cols-3">
-              {CONFIG.values.map(({ icon: Icon, title, text }) => (
-                <li key={title}>
-                  <Icon size={24} className="text-gold-ink dark:text-zinc-300" aria-hidden="true" />
+              {CONFIG.values.map(({ icon: Icon, title, text }, i) => (
+                <li key={title} data-reveal="pop" style={stagger(3 + i)} className="reveal-item group">
+                  <Icon size={24} className="text-gold-ink motion-safe:group-hover:animate-hop dark:text-zinc-300" aria-hidden="true" />
                   <h3 className="mt-2 font-display font-semibold text-ink dark:text-white">{title}</h3>
                   <p className="mt-1 text-sm text-muted dark:text-slate-400">{text}</p>
                 </li>
               ))}
             </ul>
-          </div>
+          </RevealGroup>
         </Container>
       </section>
 
       <section id="our-team" className="scroll-mt-28 bg-surface-2 py-14 sm:py-20 dark:bg-night-card">
         <Container>
-          <h2 className="flex items-center gap-3 font-display text-3xl font-semibold text-ink sm:text-4xl dark:text-white">
-            <LuUsers className="text-gold-ink dark:text-zinc-300" aria-hidden="true" />
-            Our team
-          </h2>
-          <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <RevealGroup>
+            <h2 className="reveal-item flex items-center gap-3 font-display text-3xl font-semibold text-ink sm:text-4xl dark:text-white">
+              <LuUsers className="intro-hop text-gold-ink dark:text-zinc-300" aria-hidden="true" />
+              Our team
+            </h2>
+          </RevealGroup>
+          <RevealGroup as="ul" className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {CONFIG.team.map(({ name, role, photo }, i) => (
-              <li key={i} className="overflow-hidden rounded-2xl border border-line bg-surface shadow-card dark:shadow-none dark:border-white/10 dark:bg-night">
+              <li key={i} data-reveal="pop" style={stagger(i)} className="reveal-item group overflow-hidden rounded-2xl border border-line bg-surface shadow-card dark:shadow-none dark:border-white/10 dark:bg-night">
                 <div className="aspect-square bg-sage dark:bg-white/5">
-                  <img src={photo} alt="" onError={hideBroken} className="size-full object-cover" loading="lazy" />
+                  <img src={photo} alt="" onError={hideBroken} className="size-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105" loading="lazy" />
                 </div>
                 <div className="p-4">
                   <p className="font-display font-semibold text-ink dark:text-white">{name}</p>
@@ -76,19 +82,21 @@ export default function About() {
                 </div>
               </li>
             ))}
-          </ul>
+          </RevealGroup>
         </Container>
       </section>
 
       <section id="our-branches" className="scroll-mt-28 py-14 sm:py-20">
         <Container>
-          <h2 className="flex items-center gap-3 font-display text-3xl font-semibold text-ink sm:text-4xl dark:text-white">
-            <LuMapPin className="text-gold-ink dark:text-zinc-300" aria-hidden="true" />
-            Our branches
-          </h2>
-          <ul className="mt-8 grid gap-5 md:grid-cols-2">
-            {BRANCHES.map((b) => (
-              <li key={b.id} className="rounded-2xl border border-line p-6 dark:border-white/10 dark:bg-night-card">
+          <RevealGroup>
+            <h2 className="reveal-item flex items-center gap-3 font-display text-3xl font-semibold text-ink sm:text-4xl dark:text-white">
+              <LuMapPin className="intro-hop text-gold-ink dark:text-zinc-300" aria-hidden="true" />
+              Our branches
+            </h2>
+          </RevealGroup>
+          <RevealGroup as="ul" className="mt-8 grid gap-5 md:grid-cols-2">
+            {BRANCHES.map((b, i) => (
+              <li key={b.id} style={stagger(i, 120)} className="reveal-item rounded-2xl border border-line p-6 transition-shadow hover:shadow-lg dark:border-white/10 dark:bg-night-card">
                 <h3 className="font-display text-xl font-semibold text-ink dark:text-white">{b.name}</h3>
                 <p className="mt-2 text-muted dark:text-slate-300">{b.address}</p>
                 <div className="mt-4 flex flex-wrap gap-3 text-sm font-semibold">
@@ -103,7 +111,7 @@ export default function About() {
                 </div>
               </li>
             ))}
-          </ul>
+          </RevealGroup>
         </Container>
       </section>
     </>

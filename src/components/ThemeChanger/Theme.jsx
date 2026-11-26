@@ -4,83 +4,92 @@ import { LuMoon, LuSun } from 'react-icons/lu'
 const STORAGE_KEY = 'petexpert_theme'
 const ThemeContext = createContext(null)
 
-const systemPrefersDark = () => window.matchMedia('(prefers-color-scheme: dark)').matches
+const systemPrefersDark = () =>
+  window.matchMedia('(prefers-color-scheme: dark)').matches
 
-// First visit: follow the device setting. Later visits: use the visitor's saved choice.
+// First visit: follow device setting.
+// Later visits: use the visitor's saved preference.
 const getInitialTheme = () => {
   try {
     const saved = localStorage.getItem(STORAGE_KEY)
     if (saved === 'dark' || saved === 'light') return saved
   } catch {
-    /* storage unavailable – fall back to the device setting */
+    /* storage unavailable – fall back to device setting */
   }
+
   return systemPrefersDark() ? 'dark' : 'light'
 }
 
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(getInitialTheme)
 
-  // Put or remove the "dark" class on <html> whenever the theme changes
+  // Apply or remove dark class on HTML
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark')
   }, [theme])
 
-  // While the visitor has not chosen yet, keep following the device setting
+  // Follow system preference until visitor manually chooses a theme
   useEffect(() => {
     const media = window.matchMedia('(prefers-color-scheme: dark)')
+
     const onChange = (event) => {
       let saved = null
+
       try {
         saved = localStorage.getItem(STORAGE_KEY)
       } catch {
         /* ignore */
       }
-      if (!saved) setTheme(event.matches ? 'dark' : 'light')
+
+      if (!saved) {
+        setTheme(event.matches ? 'dark' : 'light')
+      }
     }
+
     media.addEventListener('change', onChange)
+
     return () => media.removeEventListener('change', onChange)
   }, [])
 
   const chooseTheme = (next) => {
     setTheme(next)
+
     try {
       localStorage.setItem(STORAGE_KEY, next)
     } catch {
-      /* ignore */
+      /* storage unavailable */
     }
   }
 
-  return <ThemeContext.Provider value={{ theme, chooseTheme }}>{children}</ThemeContext.Provider>
+  return (
+    <ThemeContext.Provider value={{ theme, chooseTheme }}>
+      {children}
+    </ThemeContext.Provider>
+  )
 }
 
 export const useTheme = () => useContext(ThemeContext)
 
-/* Light | Dark switch. Labels hide on very small screens so it always fits. */
+/* Single Icon Theme Toggle */
 export function ThemeToggle({ className = '' }) {
   const { theme, chooseTheme } = useTheme()
 
-  const option = (value, Icon, label) => {
-    const active = theme === value
-    return (
-      <button
-        type="button"
-        onClick={() => chooseTheme(value)}
-        aria-pressed={active}
-        aria-label={`${label} theme`}
-        className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.8rem] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
-          active ? 'bg-canvas text-ink shadow-xs dark:bg-surface dark:text-night' : 'text-white/85 hover:text-white'
-        }`}
-      >
-        <Icon size={16} aria-hidden="true" />
-        <span className="hidden sm:inline">{label}</span>
-      </button>
-    )
-  }
+  const isDark = theme === 'dark'
 
   return (
-    <div role="group" aria-label="Colour theme" className={`flex items-center rounded-full border border-white/35 bg-black/10 p-0.5 ${className}`}>
-      {option('light', LuSun, 'Light')}
-      {option('dark', LuMoon, 'Dark')}
-    </div>
+    <button
+      type="button"
+      onClick={() => chooseTheme(isDark ? 'light' : 'dark')}
+      aria-label={`Switch to ${isDark ? 'light' : 'dark'} theme`}
+      aria-pressed={isDark}
+      title={`Switch to ${isDark ? 'light' : 'dark'} mode`}
+      className={`flex size-10 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-ink transition-all duration-200 hover:bg-sage hover:text-gold-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-ink dark:border-white/20 dark:bg-night-card dark:text-white dark:hover:bg-white/10 ${className}`}
+    >
+      {isDark ? (
+        <LuMoon size={21} className="motion-safe:animate-check-pop" aria-hidden="true" />
+      ) : (
+        <LuSun size={21} className="motion-safe:animate-check-pop" aria-hidden="true" />
+      )}
+    </button>
   )
 }

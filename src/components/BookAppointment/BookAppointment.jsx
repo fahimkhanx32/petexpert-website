@@ -6,7 +6,7 @@ const CONFIG = {
   title: 'Book an appointment',
   subtitle: 'Tell us about your pet and pick a time. Our team will confirm by phone.',
   petTypes: ['Dog', 'Cat', 'Bird', 'Rabbit', 'Other'],
-  timeSlots: ['9:00 AM – 11:00 AM', '11:00 AM – 1:00 PM', '2:00 PM – 4:00 PM', '4:00 PM – 6:00 PM'],
+  timeSlots: ['10:00 AM – 12:00 PM', '12:00 PM – 2:00 PM', '2:00 PM – 4:00 PM', '4:00 PM – 6:00 PM', '6:00 PM – 8:00 PM', '8:00 PM – 10:00 PM'], // matches the 10 AM – 10 PM opening hours
   emptyError: 'Please fill in your name, phone number, pet type, branch, date and time.',
   // Shown after a valid submit until the backend exists. Replace with real handling in onSubmit.
   notConnectedNotice: 'Thank you! Booking is not connected to the backend yet, so nothing was sent. Please call the clinic to confirm.',

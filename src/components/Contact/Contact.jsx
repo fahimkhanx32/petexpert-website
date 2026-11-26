@@ -3,6 +3,8 @@ import { LuClock, LuLoaderCircle, LuMail, LuMapPin, LuPhone, LuSend } from 'reac
 import { FaWhatsapp } from 'react-icons/fa6'
 import PageHero from '../PageHero/PageHero'
 import Container from '../Container/Container'
+import RevealGroup from '../Reveal/Reveal'
+import { stagger } from '../../hooks/useInView'
 import { BRANCHES, SITE, mapLink } from '../../config/site'
 
 const CONFIG = {
@@ -43,9 +45,9 @@ export default function Contact() {
       <PageHero title={CONFIG.heroTitle} subtitle={CONFIG.heroSubtitle} />
 
       <Container className="grid gap-10 py-14 sm:py-20 lg:grid-cols-2">
-        <div className="flex flex-col gap-5">
-          {BRANCHES.map((b) => (
-            <section key={b.id} className="rounded-2xl border border-line p-6 dark:border-white/10 dark:bg-night-card">
+        <RevealGroup className="flex flex-col gap-5">
+          {BRANCHES.map((b, i) => (
+            <section key={b.id} style={stagger(i, 120)} className="reveal-item rounded-2xl border border-line p-6 dark:border-white/10 dark:bg-night-card">
               <h2 className="font-display text-xl font-semibold text-ink dark:text-white">{b.name}</h2>
               <ul className="mt-4 space-y-3 text-ink/90 dark:text-slate-300">
                 <li className="flex gap-3">
@@ -69,7 +71,7 @@ export default function Contact() {
             </section>
           ))}
 
-          <div className="rounded-2xl border border-line p-6 dark:border-white/10 dark:bg-night-card">
+          <div style={stagger(BRANCHES.length, 120)} className="reveal-item rounded-2xl border border-line p-6 dark:border-white/10 dark:bg-night-card">
             <ul className="space-y-3 text-ink/90 dark:text-slate-300">
               <li className="flex gap-3">
                 <LuMail size={20} className="mt-0.5 shrink-0 text-gold-ink dark:text-zinc-300" aria-hidden="true" />
@@ -92,15 +94,16 @@ export default function Contact() {
               href={`https://wa.me/${SITE.whatsappPhone}`}
               target="_blank"
               rel="noreferrer"
-              className="mt-5 inline-flex items-center gap-2 rounded-lg bg-green-600 px-5 py-3 font-semibold text-white hover:bg-green-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600"
+              className="group/wa mt-5 inline-flex items-center gap-2 rounded-lg bg-green-600 px-5 py-3 font-semibold text-white hover:bg-green-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-600"
             >
-              <FaWhatsapp size={20} aria-hidden="true" />
+              <FaWhatsapp size={20} className="motion-safe:group-hover/wa:animate-wiggle" aria-hidden="true" />
               Chat on WhatsApp
             </a>
           </div>
-        </div>
+        </RevealGroup>
 
-        <section className="h-fit rounded-2xl border border-line p-6 sm:p-8 dark:border-white/10 dark:bg-night-card" aria-labelledby="contact-form-title">
+        <RevealGroup className="h-fit">
+        <section style={stagger(1)} className="reveal-item rounded-2xl border border-line p-6 sm:p-8 dark:border-white/10 dark:bg-night-card" aria-labelledby="contact-form-title">
           <h2 id="contact-form-title" className="font-display text-2xl font-semibold text-ink dark:text-white">
             Send us a message
           </h2>
@@ -138,6 +141,7 @@ export default function Contact() {
             </button>
           </form>
         </section>
+        </RevealGroup>
       </Container>
     </>
   )
